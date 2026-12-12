@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>VRBox El</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  #gl{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
+  .eye{position:fixed;overflow:hidden;border-radius:50%;pointer-events:none}
+  .ui{position:absolute;left:0;top:0;width:1000px;height:1000px;transform-origin:0 0}
+  .ui>*{position:absolute}
+
+  .bar{left:105px;top:150px;width:790px;height:76px;display:flex;gap:10px}
+  .btn{flex:1;display:flex;align-items:center;justify-content:center;background:rgba(14,22,40,.86);
+    border:3px solid rgba(120,180,255,.55);border-radius:18px;font-size:25px;font-weight:700;
+    white-space:nowrap;text-shadow:0 1px 2px #000}
+  .btn.sm{flex:.62}
+  .btn.on{border-color:#7dffa0;background:rgba(20,70,50,.9)}
+  .hover{background:rgba(60,140,255,.95)!important;border-color:#fff!important;transform:scale(1.06)}
+
+  .hint{left:150px;top:260px;width:700px;font-size:27px;line-height:1.35;text-align:center;
+    background:rgba(8,14,26,.6);border-radius:18px;padding:16px 20px}
+
+  .sec{left:150px;top:270px;width:700px;height:520px;display:none}
+  .apps{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .card{background:rgba(14,22,40,.88);border:3px solid rgba(120,180,255,.55);border-radius:24px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:32px;font-weight:700;text-align:center}
+  .card small{font-size:20px;font-weight:500;opacity:.8;margin-top:6px}
+  .ic{font-size:70px;line-height:1.1}
+  .wonders{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;grid-auto-rows:210px}
+  .wcard{border:3px solid rgba(120,180,255,.55);border-radius:20px;background-size:cover;background-position:center;
+    background-color:#16203a;position:relative;overflow:hidden}
+  .wcard .cap{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:rgba(0,0,0,.65);
+    font-size:22px;font-weight:700;line-height:1.1}
+  .wcard .cap small{display:block;font-size:17px;font-weight:500;opacity:.8}
+
+  .status{left:150px;top:815px;width:700px;text-align:center;font-size:22px;opacity:.9;text-shadow:0 1px 3px #000}
+
+  .hud{left:300px;top:165px;width:400px;display:none;flex-direction:column;align-items:center;gap:14px}
+  .hud .btn{flex:none;width:260px;height:70px}
+  .score{font-size:40px;font-weight:800;text-shadow:0 2px 6px #000;text-align:center}
+
+  .frame{display:none;background:#0c1220;border:3px solid #4a8cff;border-radius:18px}
+  .frame .title{position:absolute;left:0;top:0;right:0;height:60px;display:flex;align-items:center;
+    padding-left:20px;font-size:26px;font-weight:700;background:#16254a;border-radius:14px 14px 0 0}
+  .frame .xbtn,.frame .bk,.frame .rz{position:absolute;display:flex;align-items:center;justify-content:center;
+    background:#223a70;border-radius:12px;font-size:28px;font-weight:800}
+  .frame .xbtn{right:8px;top:8px;width:44px;height:44px;background:#a02a2a}
+  .frame .bk{left:10px;bottom:4px;width:80px;height:40px}
+  .frame .rz{right:6px;bottom:4px;width:80px;height:40px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
